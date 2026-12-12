@@ -35,14 +35,14 @@
 ## Exercice 5 — Scaling & mises à jour
 
 9. Sur quels nœuds se trouvent vos 3 réplicas ? Collez la sortie de `kubectl get pods -l app=site -o wide`.
-   ```
+```
 site-69bc8c4f9b-jbz5n   1/1     Running   0          29m   10.42.0.9   k3d-lab-agent-0    <none>           <none>
 site-69bc8c4f9b-lf8fs   1/1     Running   0          29m   10.42.1.6   k3d-lab-server-0   <none>           <none>
 site-69bc8c4f9b-v2s46   1/1     Running   0          29m   10.42.2.8   k3d-lab-agent-1    <none>           <none>
    ```
-10. Avec l'image `nginx:9.99`, quel statut avait le pod ? Quelle commande vous a donné la cause ?
+11. Avec l'image `nginx:9.99`, quel statut avait le pod ? Quelle commande vous a donné la cause ?
     > Le nouveau pod est passé par `ErrImagePull`, puis `ImagePullBackOff` : il n'a jamais pu démarrer. C'est `kubectl describe pod -l app=site` qui a révélé la cause, dans la section Events : l'image `nginx:9.99` est introuvable parce que ce tag n'existe pas.
-11. Pendant la panne, le site restait-il accessible ? Pourquoi ?
+12. Pendant la panne, le site restait-il accessible ? Pourquoi ?
     > Oui. Lors d'une mise à jour, Kubernetes ne retire les anciens pods qu'une fois le nouveau prêt. Comme le nouveau pod n'est jamais devenu prêt, les anciens ont continué à servir le site.
 
 ## Exercice 6 — Portainer & Mario
